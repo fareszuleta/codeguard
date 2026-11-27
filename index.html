@@ -108,7 +108,7 @@
             <div class="selection-bar"><span id="file-count" role="status" aria-live="polite">No files selected</span><button id="clear-files" class="plain-button" type="button" hidden>Clear all</button></div>
             <ul id="file-list" class="file-list" aria-label="Selected files"></ul>
             <p id="feedback" class="feedback" role="status" hidden></p>
-            <button id="start-scan" class="button primary scan-button" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#scan"/></svg><span id="scan-button-label">Start scan</span></button>
+            <button id="start-scan" class="button primary scan-button" type="submit" disabled style="display:none"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg><span id="scan-button-label">Start scan</span></button>
             <p class="scan-footnote"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Files are encrypted during transfer and deleted after analysis.</p>
             <div id="progress-panel" class="progress-panel" hidden>
               <div class="progress-heading"><span id="progress-label" role="status">Preparing your files…</span><output id="progress-percent" aria-hidden="true">0%</output></div>
@@ -198,6 +198,7 @@
         }
         resetResult(); renderFiles();
         notify(duplicates ? `${duplicates} duplicate ${duplicates === 1 ? 'file was' : 'files were'} skipped.` : '');
+        if (files.length > 0 && !scanning) setTimeout(() => form.requestSubmit(), 400);
       }
       browse.addEventListener('click', () => { if (!scanning) input.click(); });
       input.addEventListener('change', () => { addFiles(Array.from(input.files)); input.value = ''; });
