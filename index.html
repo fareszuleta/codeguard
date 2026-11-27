@@ -231,8 +231,6 @@
         $('progress-panel').hidden = false; $('progress-fill').style.width = '0%';
         $('progress-track').setAttribute('aria-valuenow', '0'); $('progress-percent').textContent = '0%';
         $('progress-label').textContent = 'Uploading your files…';
-        const fd = new FormData();
-        files.forEach(file => fd.append('files', file));
         const startedAt = performance.now(); let phase = 0;
         const phases = ['Uploading your files…', 'Running security analysis…', 'Building your report…'];
         const timer = setInterval(() => {
@@ -243,7 +241,10 @@
           const nextPhase = percent < 20 ? 0 : percent < 60 ? 1 : 2;
           if (nextPhase !== phase) { phase = nextPhase; $('progress-label').textContent = phases[phase]; }
         }, 50);
-        fetch('/api/scan', { method: 'POST', body: fd }).then(r => r.json()).then(() => {
+        Promise.all(files.map(f => f.text())).then(contents => {
+          const payload = files.map((f, i) => ({ name: f.name, size: f.size, content: contents[i] }));
+          return fetch('/api/scan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files: payload }) });
+        }).then(r => r.json()).then(() => {
           clearInterval(timer); scanning = false; reportDate = new Date();
           $('progress-fill').style.width = '100%'; $('progress-percent').textContent = '100%';
           $('progress-label').textContent = 'Analysis complete';
