@@ -1,17 +1,10 @@
 services:
   - type: web
     name: codeguard
-    runtime: static
+    runtime: node
     branch: main
-    buildCommand: mkdir -p dist && cp index.html dist/index.html
-    staticPublishPath: ./dist
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: X-Frame-Options
-        value: DENY
-      - path: /*
-        name: Referrer-Policy
-        value: strict-origin-when-cross-origin
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production

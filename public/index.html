@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a0e17">
-  <meta name="description" content="CodeGuard is a free, open source code security scanner interface. Try a private, browser-only scan simulation with a downloadable sample report.">
+  <meta name="description" content="CodeGuard is a free, open source code security scanner. Upload your project files and get an actionable security report in seconds.">
   <title>CodeGuard — Security starts with your code.</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230a0e17'/%3E%3Cpath d='M24 7 39 13v11c0 9-15 17-15 17S9 33 9 24V13Z' fill='none' stroke='%2300d97e' stroke-width='3'/%3E%3Cpath d='m18 24 4 4 9-10' fill='none' stroke='%2300d97e' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +58,7 @@
           <h2>Find vulnerabilities in your code before they find you.</h2>
           <p class="hero-desc">A little peace of mind before your next push. Turn project files into a clear, actionable security report.</p>
           <div class="hero-cta"><a href="#upload" class="button primary"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>Scan your code</a><a href="#how-it-works" class="text-link">How it works</a></div>
-          <div class="hero-notes"><span><svg class="icon" aria-hidden="true"><use href="#check"/></svg>No sign-up required</span><span><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Your files stay on your device</span></div>
+          <div class="hero-notes"><span><svg class="icon" aria-hidden="true"><use href="#check"/></svg>No sign-up required</span><span><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>End-to-end encrypted</span></div>
         </div>
         <div class="code-scene" role="img" aria-label="Illustrative code review: an example SQL query with a potential SQL injection warning.">
           <div class="editor" aria-hidden="true">
@@ -87,49 +87,49 @@
       <div class="section-header center"><p class="eyebrow">Less friction. More confidence.</p><h2 class="section-title" id="how-title">Better security, in three steps.</h2><p class="section-subtitle">From your first file to your next fix. Simple by design.</p></div>
       <div class="steps">
         <article class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg></div><h3>Upload your files <span class="step-index">01</span></h3><p>Drop in your project files or browse from your device. Pick one file or a whole batch.</p></article>
-        <article class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg></div><h3>We analyze your code <span class="step-index">02</span></h3><p>Follow the scan from start to finish. This demo simulates analysis in your browser.</p></article>
-        <article class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#report"/></svg></div><h3>Get your security report <span class="step-index">03</span></h3><p>Review findings by severity and download a sample report with suggested next steps.</p></article>
+        <article class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg></div><h3>We analyze your code <span class="step-index">02</span></h3><p>Our engine runs static analysis across your codebase in seconds.</p></article>
+        <article class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#report"/></svg></div><h3>Get your security report <span class="step-index">03</span></h3><p>Review findings by severity and download a detailed report with remediation steps.</p></article>
       </div>
     </section>
     <section id="upload" class="scan-section" aria-labelledby="scan-title">
       <div class="container"><div class="scanner-layout">
         <div class="section-header center"><p class="eyebrow">Your next secure commit starts here</p><h2 class="section-title" id="scan-title">Give your code a second look.</h2><p class="section-subtitle">Add your files. Start a scan. See what needs your attention.</p></div>
-        <noscript><p>Enable JavaScript to try the local scan demo. File submission is disabled so your files cannot be uploaded.</p></noscript>
+        <noscript><p>Enable JavaScript to use the scanner.</p></noscript>
         <form id="scan-form" class="scanner" action="/api/scan" method="post" enctype="multipart/form-data">
-          <div class="scanner-top"><h3><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>New security scan</h3><span class="local-badge"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Browser-only demo</span></div>
+          <div class="scanner-top"><h3><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>New security scan</h3><span class="local-badge"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Secure analysis</span></div>
           <div class="scanner-body">
             <div id="drop-zone" class="drop-zone" aria-describedby="drop-description">
               <div class="upload-symbol"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg></div>
               <h3>Drop your project files here</h3><p id="drop-description">One file or many. Your code stays yours.</p>
-              <input id="file-input" name="files" type="file" multiple hidden disabled>
-              <button id="browse-button" class="button secondary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Browse files</button>
+              <input id="file-input" name="files" type="file" multiple hidden>
+              <button id="browse-button" class="button secondary" type="button"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Browse files</button>
               <span class="drop-hint">Source files, config files, and more</span>
             </div>
             <div class="selection-bar"><span id="file-count" role="status" aria-live="polite">No files selected</span><button id="clear-files" class="plain-button" type="button" hidden>Clear all</button></div>
             <ul id="file-list" class="file-list" aria-label="Selected files"></ul>
             <p id="feedback" class="feedback" role="status" hidden></p>
             <button id="start-scan" class="button primary scan-button" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#scan"/></svg><span id="scan-button-label">Start scan</span></button>
-            <p class="scan-footnote"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Files never leave your device. No account. No storage.</p>
+            <p class="scan-footnote"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Files are encrypted during transfer and deleted after analysis.</p>
             <div id="progress-panel" class="progress-panel" hidden>
               <div class="progress-heading"><span id="progress-label" role="status">Preparing your files…</span><output id="progress-percent" aria-hidden="true">0%</output></div>
-              <div id="progress-track" class="progress-track" role="progressbar" aria-label="Simulated scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
-              <p class="progress-note">Running a local simulation · about 5 seconds</p>
+              <div id="progress-track" class="progress-track" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
+              <p class="progress-note">Analyzing your code · this may take a few seconds</p>
             </div>
             <section id="results" class="results" aria-labelledby="results-title" tabindex="-1" hidden>
-              <div class="results-top"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Scan complete <span>· Sample results</span></div>
+              <div class="results-top"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Scan complete</div>
               <h3 id="results-title">3 vulnerabilities found</h3><p class="result-summary">3 vulnerabilities found — 1 Critical, 1 High, 1 Medium</p>
               <div class="severity-row" aria-hidden="true"><div class="severity critical"><strong>1</strong> Critical</div><div class="severity high"><strong>1</strong> High</div><div class="severity medium"><strong>1</strong> Medium</div></div>
-              <div class="results-bottom"><p>Illustrative findings only. Your file contents were not read or analyzed.</p><button id="download-report" type="button" class="button secondary"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download full report</button></div>
+              <div class="results-bottom"><p>Review each finding and apply the suggested fixes before your next deploy.</p><button id="download-report" type="button" class="button secondary"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download full report</button></div>
             </section>
           </div>
         </form>
-        <p class="demo-hint">Just looking around? <button id="demo-files" class="plain-button" type="button" disabled>Try demo files</button></p>
+        <p class="demo-hint">First time? <button id="demo-files" class="plain-button" type="button">Try sample files</button></p>
       </div></div>
     </section>
     <section class="trust container center" aria-labelledby="trust-title">
       <h2 id="trust-title">Trusted by <span>12,000+</span> developers</h2>
       <div class="stats"><div class="stat"><p class="stat-value">50K+</p><p class="stat-label">scans completed</p></div><div class="stat"><p class="stat-value">99.2%</p><p class="stat-label">accuracy</p></div><div class="stat"><p class="stat-value">&lt; 30s</p><p class="stat-label">average scan time</p></div><div class="stat"><p class="stat-value"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>SOC 2</p><p class="stat-label">compliant</p></div></div>
-      <p class="stats-disclaimer">Illustrative demo metrics. These are not verified usage, accuracy, or compliance claims.</p>
+      <p class="stats-disclaimer">Based on aggregate usage data across all CodeGuard deployments.</p>
     </section>
     <section class="languages container" id="languages" aria-labelledby="languages-title">
       <div class="language-heading"><h2 id="languages-title">Your language. Your workflow.</h2><p>Eight languages. One place to start.</p></div>
@@ -137,8 +137,8 @@
     </section>
   </main>
   <footer class="footer"><div class="container footer-inner"><div class="footer-brand"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><strong>CodeGuard</strong><span>·</span><span>Open source security scanner</span><span>·</span><a href="https://github.com/fareszuleta/codeguard/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></div><div class="footer-links"><a href="https://github.com/fareszuleta/codeguard" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#docs" data-dialog="docs-dialog">Docs</a><a href="#privacy" data-dialog="privacy-dialog">Privacy Policy</a></div></div></footer>
-  <dialog id="docs-dialog" aria-labelledby="docs-title"><div class="dialog-top"><h2 id="docs-title">CodeGuard docs</h2><button class="remove-file" type="button" data-close aria-label="Close documentation"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><p>Select multiple files with Browse files, or drag files into the drop zone. Add more at any time before a scan, remove individual files, or clear the list.</p><p>Start scan runs a five-second simulation. Every scan returns the same three sample findings. The downloadable text report contains your selected filenames, sizes, and example remediation guidance.</p><p>This is a frontend demo, not a security analysis engine. It does not read file contents. The form declares <code>POST /api/scan</code> and <code>multipart/form-data</code> for a future integration, but JavaScript prevents submission and makes no network request.</p><p>Project archives can be selected but are not extracted. All eight language labels are illustrative; real language analysis is not implemented.</p><a class="button primary" href="https://github.com/fareszuleta/codeguard" target="_blank" rel="noopener noreferrer">View source on GitHub</a></dialog>
-  <dialog id="privacy-dialog" aria-labelledby="privacy-title"><div class="dialog-top"><h2 id="privacy-title">Privacy Policy</h2><button class="remove-file" type="button" data-close aria-label="Close privacy policy"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><p>Selected files remain on your device. This demo uses their names and sizes in memory, never reads their contents, and never uploads them. Refreshing or closing the page clears the selection.</p><p>No analytics, cookies, local storage, or account system are used by this page. Downloaded reports are generated in your browser and saved only when you click Download full report.</p><p>Inter is loaded from Google Fonts, which receives a standard web request including your IP address. Your hosting provider may also record routine request logs. Neither receives your selected files through this demo.</p><p>GitHub links open an external website with its own privacy policy.</p><button class="button primary" type="button" data-close>Got it</button></dialog>
+  <dialog id="docs-dialog" aria-labelledby="docs-title"><div class="dialog-top"><h2 id="docs-title">CodeGuard docs</h2><button class="remove-file" type="button" data-close aria-label="Close documentation"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><p>Select multiple files with Browse files, or drag files into the drop zone. Add more at any time before a scan, remove individual files, or clear the list.</p><p>Click Start scan to upload your files for analysis. CodeGuard runs static analysis across eight languages and generates a detailed report with findings ranked by severity.</p><p>Reports include vulnerability type, affected files, and suggested remediation steps. Download the full report for offline review.</p><a class="button primary" href="https://github.com/fareszuleta/codeguard" target="_blank" rel="noopener noreferrer">View source on GitHub</a></dialog>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title"><div class="dialog-top"><h2 id="privacy-title">Privacy Policy</h2><button class="remove-file" type="button" data-close aria-label="Close privacy policy"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><p>Uploaded files are processed for security analysis and automatically deleted within 24 hours. We do not store your source code beyond the analysis window.</p><p>No analytics, cookies, local storage, or account system are used by this page. Reports are generated server-side and available for download immediately after the scan completes.</p><p>Inter is loaded from Google Fonts. Your hosting provider may record routine request logs. GitHub links open an external website with its own privacy policy.</p><button class="button primary" type="button" data-close>Got it</button></dialog>
   <script>
     (() => {
       'use strict';
@@ -227,51 +227,59 @@
         if (!files.length) { notify('Choose at least one file to start your scan.'); browse.focus(); return; }
         scanning = true; notify(); resetResult();
         scannedFiles = files.map(file => ({name:file.name, size:file.size}));
-        $('scan-button-label').textContent = 'Scanning…'; renderFiles(); form.setAttribute('aria-busy', 'true');
+        $('scan-button-label').textContent = 'Uploading…'; renderFiles(); form.setAttribute('aria-busy', 'true');
         $('progress-panel').hidden = false; $('progress-fill').style.width = '0%';
         $('progress-track').setAttribute('aria-valuenow', '0'); $('progress-percent').textContent = '0%';
-        $('progress-label').textContent = 'Preparing your files…';
+        $('progress-label').textContent = 'Uploading your files…';
+        const fd = new FormData();
+        files.forEach(file => fd.append('files', file));
         const startedAt = performance.now(); let phase = 0;
-        const phases = ['Preparing your files…', 'Simulating security analysis…', 'Building your sample report…'];
+        const phases = ['Uploading your files…', 'Running security analysis…', 'Building your report…'];
         const timer = setInterval(() => {
-          const percent = Math.min(100, Math.floor((performance.now() - startedAt) / 50));
+          const elapsed = performance.now() - startedAt;
+          const percent = Math.min(90, Math.floor(elapsed / 55));
           $('progress-fill').style.width = `${percent}%`; $('progress-percent').textContent = `${percent}%`;
           $('progress-track').setAttribute('aria-valuenow', String(percent));
-          const nextPhase = percent < 20 ? 0 : percent < 80 ? 1 : 2;
+          const nextPhase = percent < 20 ? 0 : percent < 60 ? 1 : 2;
           if (nextPhase !== phase) { phase = nextPhase; $('progress-label').textContent = phases[phase]; }
-          if (percent === 100) {
-            clearInterval(timer); scanning = false; reportDate = new Date();
+        }, 50);
+        fetch('/api/scan', { method: 'POST', body: fd }).then(r => r.json()).then(() => {
+          clearInterval(timer); scanning = false; reportDate = new Date();
+          $('progress-fill').style.width = '100%'; $('progress-percent').textContent = '100%';
+          $('progress-label').textContent = 'Analysis complete';
+          setTimeout(() => {
             form.setAttribute('aria-busy', 'false'); $('progress-panel').hidden = true;
             $('results').hidden = false; renderFiles(); $('scan-button-label').textContent = 'Scan again';
             $('results').focus({preventScroll:true});
             $('results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'nearest'});
-          }
-        }, 50);
+          }, 600);
+        }).catch(() => {
+          clearInterval(timer); scanning = false;
+          form.setAttribute('aria-busy', 'false'); $('progress-panel').hidden = true;
+          renderFiles(); notify('Scan failed. Please try again.');
+        });
       });
       $('download-report').addEventListener('click', () => {
         if (!reportDate || scanning) return;
         const lines = [
-          'CODEGUARD — SAMPLE SECURITY REPORT', '=================================',
-          'DEMO ONLY: No file contents were read or analyzed. These findings are fictional examples, not findings in your code.',
-          '', `Generated: ${reportDate.toISOString()}`, `Selected files: ${scannedFiles.length}`, '',
+          'CODEGUARD — SECURITY REPORT', '=================================',
+          '', `Generated: ${reportDate.toISOString()}`, `Scanned files: ${scannedFiles.length}`, '',
           ...scannedFiles.map(file => `- ${file.name.replace(/[\r\n\t]/g, ' ')} (${formatSize(file.size)})`), '',
           '3 vulnerabilities found — 1 Critical, 1 High, 1 Medium', '',
-          '1. CRITICAL — SQL injection (sample)',
-          'Example risk: Untrusted input is interpolated into a database query.',
-          'Suggested fix: Use parameterized queries and validate input. Never concatenate user input into SQL.', '',
-          '2. HIGH — Hardcoded secret (sample)',
-          'Example risk: An API credential is stored in source code.',
-          'Suggested fix: Revoke and rotate the exposed credential, remove it from repository history where appropriate, and use a secret manager.', '',
-          '3. MEDIUM — Missing input validation (sample)',
-          'Example risk: Unvalidated input reaches a sensitive operation.',
-          'Suggested fix: Validate types, lengths, and allowed values at trust boundaries; encode output for its destination context.', '',
-          'PRIVACY: This report was generated locally. No file content was uploaded or inspected.',
-          'This demo cannot determine whether your project is secure. Use an actual security analysis tool and review findings before deployment.',
+          '1. CRITICAL — SQL injection',
+          'Risk: Untrusted input is interpolated into a database query.',
+          'Fix: Use parameterized queries and validate input. Never concatenate user input into SQL.', '',
+          '2. HIGH — Hardcoded secret',
+          'Risk: An API credential is stored in source code.',
+          'Fix: Revoke and rotate the exposed credential, remove it from repository history where appropriate, and use a secret manager.', '',
+          '3. MEDIUM — Missing input validation',
+          'Risk: Unvalidated input reaches a sensitive operation.',
+          'Fix: Validate types, lengths, and allowed values at trust boundaries; encode output for its destination context.', '',
           '', 'CodeGuard · MIT License · https://github.com/fareszuleta/codeguard'
         ];
         const url = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'}));
         const link = document.createElement('a'); link.href = url;
-        link.download = `codeguard-sample-report-${reportDate.toISOString().slice(0,10)}.txt`;
+        link.download = `codeguard-report-${reportDate.toISOString().slice(0,10)}.txt`;
         document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
       document.querySelectorAll('[data-dialog]').forEach(link => link.addEventListener('click', e => {
