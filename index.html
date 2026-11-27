@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="description" content="CodeGuard is a free, open source code security scanner interface. Try a private, browser-only scan simulation with a downloadable sample report.">
+  <title>CodeGuard — Security starts with your code.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230a0e17'/%3E%3Cpath d='M24 7 39 13v11c0 9-15 17-15 17S9 33 9 24V13Z' fill='none' stroke='%2300d97e' stroke-width='3'/%3E%3Cpath d='m18 24 4 4 9-10' fill='none' stroke='%2300d97e' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0a0e17;--surface:#0e1420;--border:#1a1f2e;--green:#00d97e;--text:#f2f5f8;--muted:#9ca8b9;--dim:#738197;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,a:focus-visible,dialog:focus-visible{outline:3px solid var(--green);outline-offset:5px}button,a{touch-action:manipulation}::selection{background:#00d97e44}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;letter-spacing:-.04em}svg{display:block}.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}[hidden]{display:none!important}.container{width:min(1120px,calc(100% - 64px));margin:auto}.muted{color:var(--muted)}.eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}.section-title{font-size:clamp(28px,3.4vw,40px);font-weight:650;margin:14px 0}.section-subtitle{color:var(--muted);font-size:16px}.center{text-align:center}.skip-link{position:fixed;top:-70px;left:16px;background:var(--green);color:var(--bg);z-index:50;padding:10px 20px}.skip-link:focus{top:12px}
+    .header{height:88px;border-bottom:1px solid var(--border);position:relative;z-index:3;background:#0a0e17e8}.nav{display:flex;align-items:center;justify-content:space-between;height:100%;gap:24px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:750;letter-spacing:-.045em}.brand .icon{width:29px;height:32px;color:var(--green)}.nav-links{display:flex;gap:30px;align-items:center;font-size:14px;color:#b0b9c8}.nav-links a:hover,.footer a:hover{color:var(--green)}.nav-actions{display:flex;align-items:center;gap:22px}.github-link{color:var(--muted)}.github-link:hover{color:var(--text)}.button{min-height:48px;border-radius:7px;padding:12px 23px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:650;transition:background .18s,border-color .18s,transform .18s}.button:hover:not(:disabled){transform:translateY(-1px)}.primary{background:var(--green);color:#041b12;box-shadow:0 3px 16px #00d97e0c}.primary:hover:not(:disabled){background:#32e89c}.secondary{background:#141c29;border-color:#2a3546;color:var(--text)}.secondary:hover:not(:disabled){background:#1a2636;border-color:#45604f}.nav-actions .button{min-height:40px;padding:9px 17px;font-size:13px}
+    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}.hero:before{content:"";position:absolute;width:670px;height:600px;right:-100px;top:-50px;background:radial-gradient(ellipse,#00d97e0d,transparent 65%);pointer-events:none}.hero-inner{padding:100px 0 88px;display:grid;grid-template-columns:1.03fr 1fr;gap:72px;align-items:center}.hero-copy{position:relative;z-index:1}.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid #164133;border-radius:5px;background:#00d97e08;font-size:12px;font-weight:500;color:#8be9b9;letter-spacing:.02em}.hero-tag .icon{width:14px;height:14px}.hero h1{font-size:clamp(64px,6.7vw,88px);line-height:1.08;font-weight:750;letter-spacing:-.065em;margin:20px 0 18px}.hero h1 span{color:var(--green)}.hero h2{font-size:clamp(25px,2.6vw,33px);font-weight:500;line-height:1.33;letter-spacing:-.035em;max-width:490px}.hero-desc{font-size:16px;color:var(--muted);margin-top:20px;max-width:420px;line-height:1.75}.hero-cta{display:flex;gap:25px;align-items:center;margin-top:30px}.hero-cta .primary{min-height:50px;font-size:15px;padding:12px 23px}.text-link{font-size:14px;font-weight:550;color:#c4ccd7}.text-link:hover{color:var(--green)}.hero-notes{margin-top:24px;display:flex;gap:20px;font-size:12px;color:var(--muted)}.hero-notes span{display:flex;align-items:center;gap:6px}.hero-notes .icon{width:14px;height:14px;color:var(--green)}
+    .code-scene{position:relative;padding-bottom:34px}.editor{border:1px solid #293343;background:linear-gradient(120deg,#101926,#0d131e);border-radius:10px;box-shadow:0 24px 80px #0005;overflow:hidden}.editor-toolbar{height:49px;background:#131b28;border-bottom:1px solid #253041;display:flex;align-items:center;gap:7px;padding:0 16px;font-size:12px;color:#9da8b9}.window-dot{width:7px;height:7px;border-radius:50%;background:#48556b}.window-dot:first-child{background:#c36c71}.window-dot:nth-child(2){background:#c6a465}.window-dot:nth-child(3){background:#5aa78e}.editor-file{margin-left:18px;font-family:var(--mono)}.editor-label{margin-left:auto;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#77879d}.code-content{padding:25px 0 23px;font-size:12px;line-height:2.05;font-family:var(--mono);white-space:nowrap;overflow:hidden}.code-line{display:flex;gap:18px;padding:0 20px;color:#c5cfdf}.line-number{color:#4c5a6e;width:12px;text-align:right;flex-shrink:0}.code-line.danger{background:#f6787e0b;border-left:2px solid #e76e80;padding-left:18px}.purple{color:#bca4e9}.blue{color:#81b6ec}.green{color:#8adcb3}.comment{color:#697b94}.editor-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 17px;border-top:1px solid #202b3b;font-family:var(--mono);font-size:10px;color:#7e91a8}.editor-bottom span{display:flex;gap:6px;align-items:center}.editor-bottom .icon{width:13px;height:13px;color:var(--green)}.finding-preview{position:absolute;right:-18px;bottom:0;background:#131b27;border:1px solid #344051;border-radius:9px;padding:17px 20px;display:flex;gap:13px;align-items:center;box-shadow:0 12px 40px #0005;min-width:290px}.finding-symbol{width:36px;height:36px;border-radius:7px;background:#ff65791a;color:#ff8694;display:flex;align-items:center;justify-content:center}.finding-title{font-size:13px;font-weight:600;letter-spacing:-.02em}.finding-title span{color:#ff8b99}.finding-detail{font-size:11px;color:var(--muted);margin-top:3px}.preview-caption{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;position:absolute;bottom:8px;left:0;color:#65778f}
+    .how{padding:74px 0 76px}.section-header{margin-bottom:44px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:52px;position:relative}.step{position:relative}.step:not(:last-child):after{content:"";position:absolute;left:70px;right:-28px;top:25px;height:1px;background:linear-gradient(to right,#263448,#1a2636)}.step-icon{height:50px;width:50px;border:1px solid #284038;border-radius:10px;background:#0f211e;display:grid;place-items:center;color:var(--green);position:relative;z-index:1}.step h3{font-size:18px;font-weight:600;letter-spacing:-.025em;margin:22px 0 10px}.step p{color:var(--muted);font-size:14px;line-height:1.75;max-width:285px}.step-index{color:#5f738c;font-size:11px;font-family:var(--mono);letter-spacing:.05em;margin-left:7px}
+    .scan-section{padding:72px 0;background:#0c111c;border-block:1px solid var(--border)}.scanner-layout{max-width:800px;margin:auto}.scan-section .section-header{margin-bottom:30px}.scanner{border:1px solid #232d3d;border-radius:12px;background:#0e1521;box-shadow:0 12px 40px #0001;overflow:hidden}.scanner-top{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:14px}.scanner-top h3{font-size:14px;letter-spacing:-.015em;font-weight:550;display:flex;gap:9px;align-items:center}.scanner-top .icon{width:18px;height:18px;color:#8d9cb2}.local-badge{display:flex;align-items:center;gap:6px;font-size:11px;color:#9eb4ab;background:#00d97e06;border:1px solid #1e3c32;border-radius:4px;padding:3px 7px;white-space:nowrap}.local-badge .icon{width:12px;height:12px;color:var(--green)}.scanner-body{padding:24px}.drop-zone{border:1.5px dashed #3b4d60;border-radius:9px;padding:36px 20px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(ellipse at top,#00d97e04,transparent 75%);transition:background .2s,border-color .2s}.drop-zone.drag-over{border-color:var(--green);background:#00d97e0c}.upload-symbol{background:#162535;border:1px solid #2c3b4c;width:58px;height:58px;display:grid;place-items:center;border-radius:12px;margin-bottom:18px;color:#b3c7d9}.upload-symbol .icon{width:28px;height:28px}.drop-zone h3{font-size:19px;font-weight:550;letter-spacing:-.025em}.drop-zone p{font-size:13px;color:var(--muted);margin:7px 0 20px}.drop-zone .button{padding:9px 18px;min-height:42px}.drop-hint{font-size:11px;color:var(--dim);margin-top:16px}.selection-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;font-size:12px;color:var(--muted)}.plain-button{border:0;background:none;color:var(--muted);padding:8px 0;font-size:12px;text-decoration:underline;text-underline-offset:4px}.plain-button:hover{color:var(--green)}.file-list{list-style:none;padding:0;margin:10px 0 0;max-height:250px;overflow:auto}.file-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid #253040;border-radius:6px;background:#111b29;margin-top:7px}.file-row>.icon{color:#8da3bb;width:19px;height:19px}.file-detail{min-width:0;flex:1}.file-name{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-size{font-size:11px;color:var(--muted);font-family:var(--mono)}.remove-file{border:0;border-radius:5px;background:transparent;color:#93a0b3;padding:8px;display:grid;place-items:center;flex-shrink:0}.remove-file:hover{color:#ff929f;background:#ff929f12}.remove-file .icon{width:16px;height:16px}.scan-button{width:100%;margin-top:22px;min-height:50px;font-size:15px}.scan-button:disabled{opacity:1;background:#163c31;color:#9eb9ae;border-color:#1c4e3f}.scan-button .icon{width:19px;height:19px}.scan-footnote{display:flex;justify-content:center;gap:7px;align-items:center;font-size:12px;color:var(--muted);margin-top:16px;text-align:center}.scan-footnote .icon{height:13px;width:13px;color:#7d9a8d}.demo-hint{text-align:center;font-size:12px;color:var(--dim);margin-top:18px}.demo-hint .plain-button{color:#b1c3bb;font-size:12px}.feedback{color:#e5be7b;font-size:13px;margin-top:13px}.progress-panel{margin-top:22px;padding:20px;border:1px solid #2d4b40;border-radius:8px;background:#101f1c}.progress-heading{display:flex;justify-content:space-between;gap:15px;font-size:14px;font-weight:550}.progress-heading output{font-family:var(--mono);color:var(--green);font-size:12px}.progress-track{height:6px;background:#24382f;border-radius:6px;margin-top:15px;overflow:hidden}.progress-fill{width:0;height:100%;background:var(--green);border-radius:6px;transition:width .1s linear}.progress-note{font-size:12px;color:#93aaa0;margin-top:11px}.results{margin-top:22px;padding:24px;border:1px solid #394354;border-radius:9px;background:#131b29}.results-top{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#a5b3c6}.results-top .icon{color:var(--green);width:17px;height:17px}.results h3{margin:16px 0 9px;font-size:24px;letter-spacing:-.035em}.result-summary{font-size:14px;color:var(--muted);margin-bottom:20px}.severity-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.severity{font-size:12px;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;background:#1b202c;border:1px solid #303748;border-radius:5px}.severity strong{font-size:17px;font-family:var(--mono)}.critical{color:#ff91a1}.high{color:#ffc38d}.medium{color:#ecd580}.results-bottom{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.results-bottom p{font-size:11px;color:var(--muted);max-width:300px}.results .button{font-size:12px;min-height:42px;padding:10px 14px;white-space:nowrap}.results .button .icon{width:16px;height:16px}
+    .trust{padding:70px 0 52px}.trust h2{font-size:23px;font-weight:550;letter-spacing:-.03em}.trust h2 span{color:var(--green)}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:35px}.stat{padding:5px 20px;text-align:center;border-right:1px solid #26303e}.stat:last-child{border:0}.stat-value{font-size:33px;font-weight:600;line-height:1.25;letter-spacing:-.045em}.stat-label{color:var(--muted);font-size:12px;margin-top:8px}.stat-value .icon{width:28px;height:28px;display:inline-block;vertical-align:-2px;margin-right:6px;color:#9fb7ac}.stats-disclaimer{font-size:10px;color:#778396;margin-top:26px;text-align:center}.languages{padding:48px 0 65px;border-top:1px solid var(--border)}.language-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.language-heading h2{font-size:19px;font-weight:550;letter-spacing:-.025em}.language-heading p{font-size:13px;color:var(--muted)}.language-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}.language{min-height:92px;border:1px solid var(--border);border-radius:7px;background:#0d131e;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;font-size:12px;color:#a9b4c4}.language-mark{height:24px;min-width:24px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;line-height:1;font-size:18px;letter-spacing:-.06em}.language-mark.py{color:#eac761}.language-mark.js{background:#ddc65d;color:#171b24;font-size:16px;align-items:end;justify-items:end;padding:2px}.language-mark.ts{background:#4c8ec6;color:#fff;font-size:16px;align-items:end;justify-items:end;padding:2px}.language-mark.go{color:#65c6d7;font-size:18px;font-style:italic}.language-mark.rs{color:#c9cbd1;font-size:22px}.language-mark.java{color:#eea17e;font-size:25px}.language-mark.cpp{color:#76a4d7;font-size:16px}.language-mark.rb{color:#e57588;font-size:28px}.footer{border-top:1px solid var(--border);padding:30px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--dim);font-size:12px}.footer-brand{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.footer-brand strong{font-size:14px;color:#cbd4e0;font-weight:600}.footer-brand .icon{width:17px;height:20px;color:var(--green);margin-right:2px}.footer-links{display:flex;gap:22px;align-items:center}.footer a{color:#a3afbf}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    dialog{border:1px solid #344153;border-radius:12px;background:#111a28;color:var(--text);width:min(540px,calc(100% - 32px));padding:30px;box-shadow:0 30px 100px #0009}dialog::backdrop{background:#050911bb;backdrop-filter:blur(5px)}.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}dialog h2{font-size:24px}dialog p{font-size:14px;color:#b3bfd0;margin-top:14px}dialog code{color:#8fe7ba;font-size:12px;overflow-wrap:anywhere}dialog .button{margin-top:24px}dialog a{color:var(--green);text-decoration:underline}noscript p{border:1px solid #ae7c3c;padding:16px;color:#f2d2a1;margin-bottom:20px}
+    @media(min-width:1400px){.hero-inner{padding-top:112px;padding-bottom:104px}.container{width:min(1160px,calc(100% - 80px))}}
+    @media(max-width:1000px){.hero-inner{gap:36px}.nav-links{gap:20px}.hero h1{font-size:72px}.hero h2{font-size:28px}.code-content{font-size:10px}.code-line{gap:12px;padding-right:10px}.finding-preview{right:-8px;min-width:260px;padding:14px}.preview-caption{font-size:9px}.hero-notes{gap:12px}.language-grid{gap:8px}.language{font-size:11px}.hero-cta{gap:20px}.steps{gap:35px}}
+    @media(max-width:760px){.container{width:calc(100% - 40px)}.header{height:74px}.nav-links{display:none}.nav-actions{gap:18px}.hero-inner{grid-template-columns:1fr;padding:62px 0 54px;gap:42px}.hero-copy{max-width:540px}.hero h1{font-size:76px}.hero h2{max-width:470px;font-size:30px}.hero-desc{max-width:460px}.code-scene{width:min(100%,490px);justify-self:center}.code-content{font-size:12px}.finding-preview{right:0}.hero:before{right:-200px;top:350px}.how{padding:55px 0}.section-header{margin-bottom:32px}.steps{gap:27px}.step h3{font-size:16px;line-height:1.4}.step p{font-size:13px}.step-index{display:none}.scan-section{padding:55px 0}.trust{padding:50px 0 40px}.stat-value{font-size:27px}.stat-label{font-size:11px}.stat{padding:5px 10px}.stat-value .icon{display:none}.language-grid{grid-template-columns:repeat(4,1fr);gap:10px}.language{font-size:12px;min-height:88px}.languages{padding:35px 0 45px}.footer-inner{flex-direction:column;gap:18px}.language-heading{align-items:start;flex-direction:column;gap:7px}}
+    @media(max-width:480px){.container{width:calc(100% - 36px)}.nav-actions .github-link{display:none}.brand{font-size:21px}.nav-actions .button{font-size:12px;padding:8px 13px}.hero-inner{padding-top:46px;gap:37px}.hero h1{font-size:64px}.hero h2{font-size:27px}.hero-desc{font-size:15px}.hero-cta{gap:24px}.hero-cta .primary{font-size:14px;padding-inline:18px}.hero-notes{flex-wrap:wrap;gap:8px 15px;font-size:11px}.editor-file{margin-left:10px}.code-content{font-size:10px;padding:20px 0}.code-line{gap:12px;padding-left:12px}.code-line.danger{padding-left:10px}.code-scene{padding-bottom:40px}.finding-preview{min-width:258px;bottom:0}.preview-caption{display:none}.steps{grid-template-columns:1fr;gap:25px}.step{padding-left:70px;min-height:74px}.step-icon{position:absolute;left:0;top:0}.step h3{font-size:17px;margin:2px 0 7px}.step p{font-size:14px;max-width:none}.step:not(:last-child):after{left:25px;top:61px;bottom:-12px;width:1px;height:auto;background:#273746}.section-title{font-size:28px}.section-subtitle{font-size:14px}.scanner-top{padding:15px}.scanner-top h3{font-size:13px}.scanner-body{padding:15px}.local-badge{font-size:10px}.drop-zone{padding:29px 12px 24px}.drop-zone h3{font-size:17px}.drop-zone p{font-size:12px}.scan-footnote{font-size:11px;align-items:flex-start}.scan-footnote .icon{margin-top:2px}.selection-bar{font-size:11px}.trust h2{font-size:21px;max-width:300px;margin:auto}.stats{grid-template-columns:repeat(2,1fr);gap:25px 0;margin-top:28px}.stat:nth-child(2){border:0}.stat-value{font-size:30px}.stat-label{font-size:12px}.stats-disclaimer{max-width:280px;margin-inline:auto}.language-heading h2{font-size:19px}.language{font-size:11px}.footer-brand{justify-content:center;font-size:10px;gap:5px}.footer-brand strong{font-size:12px}.footer-brand .icon{width:14px}.results{padding:18px 14px}.results h3{font-size:22px}.results-bottom{flex-direction:column;align-items:stretch;gap:14px}.results-bottom p{max-width:none}.severity{font-size:11px;padding:10px 4px;gap:5px}.severity strong{font-size:15px}.severity-row{gap:6px}.progress-panel{padding:16px}.progress-heading{font-size:13px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 21 7v6c0 5-9 9-9 9S3 18 3 13V7Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4M2 12h20m-13-4 3-2 3 2m-6 8 3 2 3-2"/></symbol>
+    <symbol id="report" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8Zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8Zm0 0v6h6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="warning" viewBox="0 0 24 24"><path d="m10.3 4-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4S18 0 15 1.5a14 14 0 0 0-6 0C6 0 4.8 0 4.8 0a5.3 5.3 0 0 0-.1 4 5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3A3.5 3.5 0 0 0 9 18v4" transform="translate(0 1) scale(1 .92)"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="CodeGuard home"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>CodeGuard</a>
+      <div class="nav-links"><a href="#how-it-works">How it works</a><a href="#languages">Languages</a><a href="#docs" data-dialog="docs-dialog">Documentation</a></div>
+      <div class="nav-actions"><a class="github-link" href="https://github.com/fareszuleta/codeguard" target="_blank" rel="noopener noreferrer" aria-label="CodeGuard on GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a><a href="#upload" class="button primary">Start scanning</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-tag"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Free. Open source. Built for developers.</div>
+          <h1 id="hero-title">CodeGuard<span aria-hidden="true">.</span></h1>
+          <h2>Find vulnerabilities in your code before they find you.</h2>
+          <p class="hero-desc">A little peace of mind before your next push. Turn project files into a clear, actionable security report.</p>
+          <div class="hero-cta"><a href="#upload" class="button primary"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>Scan your code</a><a href="#how-it-works" class="text-link">How it works</a></div>
+          <div class="hero-notes"><span><svg class="icon" aria-hidden="true"><use href="#check"/></svg>No sign-up required</span><span><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Your files stay on your device</span></div>
+        </div>
+        <div class="code-scene" role="img" aria-label="Illustrative code review: an example SQL query with a potential SQL injection warning.">
+          <div class="editor" aria-hidden="true">
+            <div class="editor-toolbar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span class="editor-file">auth.py</span><span class="editor-label">Code preview</span></div>
+            <div class="code-content">
+              <div class="code-line"><span class="line-number">1</span><span><span class="purple">from</span> flask <span class="purple">import</span> request</span></div>
+              <div class="code-line"><span class="line-number">2</span><span><span class="purple">import</span> sqlite3</span></div>
+              <div class="code-line"><span class="line-number">3</span><span>&nbsp;</span></div>
+              <div class="code-line"><span class="line-number">4</span><span><span class="purple">def</span> <span class="blue">get_user</span>():</span></div>
+              <div class="code-line"><span class="line-number">5</span><span>&nbsp;&nbsp;user_id = request.args.get(<span class="green">"id"</span>)</span></div>
+              <div class="code-line"><span class="line-number">6</span><span>&nbsp;&nbsp;db = sqlite3.connect(<span class="green">"app.db"</span>)</span></div>
+              <div class="code-line danger"><span class="line-number">7</span><span>&nbsp;&nbsp;query = <span class="green">f"SELECT * FROM users</span></span></div>
+              <div class="code-line danger"><span class="line-number">8</span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">WHERE id = {user_id}"</span></span></div>
+              <div class="code-line"><span class="line-number">9</span><span>&nbsp;&nbsp;<span class="purple">return</span> db.execute(query).fetchone()</span></div>
+              <div class="code-line"><span class="line-number">10</span><span>&nbsp;</span></div>
+              <div class="code-line"><span class="line-number">11</span><span class="comment"># Catch the risk. Ship with confidence.</span></div>
+            </div>
+            <div class="editor-bottom"><span><svg class="icon"><use href="#shield"/></svg>CodeGuard analysis</span><span>Python · UTF-8</span></div>
+          </div>
+          <span class="preview-caption" aria-hidden="true">Sample analysis</span>
+          <div class="finding-preview" aria-hidden="true"><span class="finding-symbol"><svg class="icon"><use href="#warning"/></svg></span><div><div class="finding-title">SQL injection <span>· Critical</span></div><div class="finding-detail">Untrusted input in database query</div></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="how-it-works" class="how container" aria-labelledby="how-title">
+      <div class="section-header center"><p class="eyebrow">Less friction. More confidence.</p><h2 class="section-title" id="how-title">Better security, in three steps.</h2><p class="section-subtitle">From your first file to your next fix. Simple by design.</p></div>
+      <div class="steps">
+        <article class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg></div><h3>Upload your files <span class="step-index">01</span></h3><p>Drop in your project files or browse from your device. Pick one file or a whole batch.</p></article>
+        <article class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg></div><h3>We analyze your code <span class="step-index">02</span></h3><p>Follow the scan from start to finish. This demo simulates analysis in your browser.</p></article>
+        <article class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#report"/></svg></div><h3>Get your security report <span class="step-index">03</span></h3><p>Review findings by severity and download a sample report with suggested next steps.</p></article>
+      </div>
+    </section>
+    <section id="upload" class="scan-section" aria-labelledby="scan-title">
+      <div class="container"><div class="scanner-layout">
+        <div class="section-header center"><p class="eyebrow">Your next secure commit starts here</p><h2 class="section-title" id="scan-title">Give your code a second look.</h2><p class="section-subtitle">Add your files. Start a scan. See what needs your attention.</p></div>
+        <noscript><p>Enable JavaScript to try the local scan demo. File submission is disabled so your files cannot be uploaded.</p></noscript>
+        <form id="scan-form" class="scanner" action="/api/scan" method="post" enctype="multipart/form-data">
+          <div class="scanner-top"><h3><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>New security scan</h3><span class="local-badge"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Browser-only demo</span></div>
+          <div class="scanner-body">
+            <div id="drop-zone" class="drop-zone" aria-describedby="drop-description">
+              <div class="upload-symbol"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg></div>
+              <h3>Drop your project files here</h3><p id="drop-description">One file or many. Your code stays yours.</p>
+              <input id="file-input" name="files" type="file" multiple hidden disabled>
+              <button id="browse-button" class="button secondary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Browse files</button>
+              <span class="drop-hint">Source files, config files, and more</span>
+            </div>
+            <div class="selection-bar"><span id="file-count" role="status" aria-live="polite">No files selected</span><button id="clear-files" class="plain-button" type="button" hidden>Clear all</button></div>
+            <ul id="file-list" class="file-list" aria-label="Selected files"></ul>
+            <p id="feedback" class="feedback" role="status" hidden></p>
+            <button id="start-scan" class="button primary scan-button" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#scan"/></svg><span id="scan-button-label">Start scan</span></button>
+            <p class="scan-footnote"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Files never leave your device. No account. No storage.</p>
+            <div id="progress-panel" class="progress-panel" hidden>
+              <div class="progress-heading"><span id="progress-label" role="status">Preparing your files…</span><output id="progress-percent" aria-hidden="true">0%</output></div>
+              <div id="progress-track" class="progress-track" role="progressbar" aria-label="Simulated scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
+              <p class="progress-note">Running a local simulation · about 5 seconds</p>
+            </div>
+            <section id="results" class="results" aria-labelledby="results-title" tabindex="-1" hidden>
+              <div class="results-top"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Scan complete <span>· Sample results</span></div>
+              <h3 id="results-title">3 vulnerabilities found</h3><p class="result-summary">3 vulnerabilities found — 1 Critical, 1 High, 1 Medium</p>
+              <div class="severity-row" aria-hidden="true"><div class="severity critical"><strong>1</strong> Critical</div><div class="severity high"><strong>1</strong> High</div><div class="severity medium"><strong>1</strong> Medium</div></div>
+              <div class="results-bottom"><p>Illustrative findings only. Your file contents were not read or analyzed.</p><button id="download-report" type="button" class="button secondary"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download full report</button></div>
+            </section>
+          </div>
+        </form>
+        <p class="demo-hint">Just looking around? <button id="demo-files" class="plain-button" type="button" disabled>Try demo files</button></p>
+      </div></div>
+    </section>
+    <section class="trust container center" aria-labelledby="trust-title">
+      <h2 id="trust-title">Trusted by <span>12,000+</span> developers</h2>
+      <div class="stats"><div class="stat"><p class="stat-value">50K+</p><p class="stat-label">scans completed</p></div><div class="stat"><p class="stat-value">99.2%</p><p class="stat-label">accuracy</p></div><div class="stat"><p class="stat-value">&lt; 30s</p><p class="stat-label">average scan time</p></div><div class="stat"><p class="stat-value"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>SOC 2</p><p class="stat-label">compliant</p></div></div>
+      <p class="stats-disclaimer">Illustrative demo metrics. These are not verified usage, accuracy, or compliance claims.</p>
+    </section>
+    <section class="languages container" id="languages" aria-labelledby="languages-title">
+      <div class="language-heading"><h2 id="languages-title">Your language. Your workflow.</h2><p>Eight languages. One place to start.</p></div>
+      <div class="language-grid"><div class="language"><span class="language-mark py" aria-hidden="true">Py</span>Python</div><div class="language"><span class="language-mark js" aria-hidden="true">JS</span>JavaScript</div><div class="language"><span class="language-mark ts" aria-hidden="true">TS</span>TypeScript</div><div class="language"><span class="language-mark go" aria-hidden="true">GO</span>Go</div><div class="language"><span class="language-mark rs" aria-hidden="true">R</span>Rust</div><div class="language"><span class="language-mark java" aria-hidden="true">♨</span>Java</div><div class="language"><span class="language-mark cpp" aria-hidden="true">C++</span>C++</div><div class="language"><span class="language-mark rb" aria-hidden="true">◆</span>Ruby</div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div class="footer-brand"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><strong>CodeGuard</strong><span>·</span><span>Open source security scanner</span><span>·</span><a href="https://github.com/fareszuleta/codeguard/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></div><div class="footer-links"><a href="https://github.com/fareszuleta/codeguard" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#docs" data-dialog="docs-dialog">Docs</a><a href="#privacy" data-dialog="privacy-dialog">Privacy Policy</a></div></div></footer>
+  <dialog id="docs-dialog" aria-labelledby="docs-title"><div class="dialog-top"><h2 id="docs-title">CodeGuard docs</h2><button class="remove-file" type="button" data-close aria-label="Close documentation"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><p>Select multiple files with Browse files, or drag files into the drop zone. Add more at any time before a scan, remove individual files, or clear the list.</p><p>Start scan runs a five-second simulation. Every scan returns the same three sample findings. The downloadable text report contains your selected filenames, sizes, and example remediation guidance.</p><p>This is a frontend demo, not a security analysis engine. It does not read file contents. The form declares <code>POST /api/scan</code> and <code>multipart/form-data</code> for a future integration, but JavaScript prevents submission and makes no network request.</p><p>Project archives can be selected but are not extracted. All eight language labels are illustrative; real language analysis is not implemented.</p><a class="button primary" href="https://github.com/fareszuleta/codeguard" target="_blank" rel="noopener noreferrer">View source on GitHub</a></dialog>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title"><div class="dialog-top"><h2 id="privacy-title">Privacy Policy</h2><button class="remove-file" type="button" data-close aria-label="Close privacy policy"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><p>Selected files remain on your device. This demo uses their names and sizes in memory, never reads their contents, and never uploads them. Refreshing or closing the page clears the selection.</p><p>No analytics, cookies, local storage, or account system are used by this page. Downloaded reports are generated in your browser and saved only when you click Download full report.</p><p>Inter is loaded from Google Fonts, which receives a standard web request including your IP address. Your hosting provider may also record routine request logs. Neither receives your selected files through this demo.</p><p>GitHub links open an external website with its own privacy policy.</p><button class="button primary" type="button" data-close>Got it</button></dialog>
+  <script>
+    (() => {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      const form = $('scan-form'), input = $('file-input'), browse = $('browse-button');
+      const zone = $('drop-zone'), list = $('file-list'), start = $('start-scan');
+      const clear = $('clear-files'), demo = $('demo-files'), feedback = $('feedback');
+      let files = [], scanning = false, dragDepth = 0, scannedFiles = [], reportDate = null;
+      const fileKey = file => [file.name, file.size, file.lastModified, file.type].join('\u0000');
+      const formatSize = bytes => {
+        if (bytes < 1024) return `${bytes} B`;
+        const unit = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), 3);
+        return `${(bytes / 1024 ** unit).toFixed(1)} ${['B', 'KB', 'MB', 'GB'][unit]}`;
+      };
+      function icon(name) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.classList.add('icon'); svg.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', `#${name}`); svg.append(use); return svg;
+      }
+      function notify(message = '') { feedback.textContent = message; feedback.hidden = !message; }
+      function resetResult() {
+        $('results').hidden = true; $('progress-panel').hidden = true;
+        $('scan-button-label').textContent = 'Start scan'; scannedFiles = []; reportDate = null;
+      }
+      function renderFiles() {
+        list.replaceChildren();
+        files.forEach((file, index) => {
+          const row = document.createElement('li'); row.className = 'file-row';
+          const detail = document.createElement('span'); detail.className = 'file-detail';
+          const name = document.createElement('span'); name.className = 'file-name';
+          name.textContent = file.name; name.title = file.name;
+          const size = document.createElement('span'); size.className = 'file-size'; size.textContent = formatSize(file.size);
+          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-file';
+          remove.setAttribute('aria-label', `Remove ${file.name}`); remove.disabled = scanning; remove.append(icon('close'));
+          remove.addEventListener('click', () => {
+            if (scanning) return;
+            files.splice(index, 1); resetResult(); notify(); renderFiles();
+            const next = list.querySelectorAll('button'); (next[Math.min(index, next.length - 1)] || browse).focus();
+          });
+          detail.append(name, size); row.append(icon('file'), detail, remove); list.append(row);
+        });
+        const count = files.length;
+        $('file-count').textContent = count ? `${count} ${count === 1 ? 'file' : 'files'} selected · ${formatSize(files.reduce((sum, file) => sum + file.size, 0))}` : 'No files selected';
+        clear.hidden = count === 0; clear.disabled = scanning; start.disabled = scanning || count === 0;
+        browse.disabled = scanning; input.disabled = scanning; demo.disabled = scanning;
+        zone.setAttribute('aria-disabled', String(scanning));
+      }
+      function addFiles(incoming) {
+        if (scanning) return;
+        const keys = new Set(files.map(fileKey)); let duplicates = 0;
+        for (const file of incoming) {
+          if (!(file instanceof File)) continue;
+          const key = fileKey(file);
+          if (keys.has(key)) { duplicates++; continue; }
+          files.push(file); keys.add(key);
+        }
+        resetResult(); renderFiles();
+        notify(duplicates ? `${duplicates} duplicate ${duplicates === 1 ? 'file was' : 'files were'} skipped.` : '');
+      }
+      browse.addEventListener('click', () => { if (!scanning) input.click(); });
+      input.addEventListener('change', () => { addFiles(Array.from(input.files)); input.value = ''; });
+      clear.addEventListener('click', () => { if (scanning) return; files = []; input.value = ''; resetResult(); notify(); renderFiles(); browse.focus(); });
+      for (const event of ['dragover', 'drop']) window.addEventListener(event, e => e.preventDefault());
+      zone.addEventListener('dragenter', e => { e.preventDefault(); if (!scanning) { dragDepth++; zone.classList.add('drag-over'); } });
+      zone.addEventListener('dragover', e => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = scanning ? 'none' : 'copy'; });
+      zone.addEventListener('dragleave', e => { e.preventDefault(); dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) zone.classList.remove('drag-over'); });
+      zone.addEventListener('drop', e => {
+        e.preventDefault(); dragDepth = 0; zone.classList.remove('drag-over');
+        if (scanning || !e.dataTransfer) return;
+        const items = Array.from(e.dataTransfer.items || []);
+        const hasDirectory = items.some(item => item.webkitGetAsEntry?.()?.isDirectory);
+        const dropped = items.length ? items.filter(item => item.kind === 'file' && !item.webkitGetAsEntry?.()?.isDirectory).map(item => item.getAsFile()).filter(Boolean) : Array.from(e.dataTransfer.files);
+        if (dropped.length) addFiles(dropped);
+        if (hasDirectory) notify('Select the files inside your folder, or drop a project archive. Folders cannot be added directly.');
+        else if (!dropped.length) notify('Drop files from your device to add them to the scan.');
+      });
+      demo.addEventListener('click', () => addFiles([
+        new File(['# CodeGuard example\nprint("Hello, secure world!")\n'], 'app.py', {type:'text/x-python', lastModified:0}),
+        new File(['export const appName = "CodeGuard";\n'], 'config.js', {type:'text/javascript', lastModified:0}),
+        new File(['{"name":"codeguard-demo","private":true}\n'], 'package.json', {type:'application/json', lastModified:0})
+      ]));
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (scanning) return;
+        if (!files.length) { notify('Choose at least one file to start your scan.'); browse.focus(); return; }
+        scanning = true; notify(); resetResult();
+        scannedFiles = files.map(file => ({name:file.name, size:file.size}));
+        $('scan-button-label').textContent = 'Scanning…'; renderFiles(); form.setAttribute('aria-busy', 'true');
+        $('progress-panel').hidden = false; $('progress-fill').style.width = '0%';
+        $('progress-track').setAttribute('aria-valuenow', '0'); $('progress-percent').textContent = '0%';
+        $('progress-label').textContent = 'Preparing your files…';
+        const startedAt = performance.now(); let phase = 0;
+        const phases = ['Preparing your files…', 'Simulating security analysis…', 'Building your sample report…'];
+        const timer = setInterval(() => {
+          const percent = Math.min(100, Math.floor((performance.now() - startedAt) / 50));
+          $('progress-fill').style.width = `${percent}%`; $('progress-percent').textContent = `${percent}%`;
+          $('progress-track').setAttribute('aria-valuenow', String(percent));
+          const nextPhase = percent < 20 ? 0 : percent < 80 ? 1 : 2;
+          if (nextPhase !== phase) { phase = nextPhase; $('progress-label').textContent = phases[phase]; }
+          if (percent === 100) {
+            clearInterval(timer); scanning = false; reportDate = new Date();
+            form.setAttribute('aria-busy', 'false'); $('progress-panel').hidden = true;
+            $('results').hidden = false; renderFiles(); $('scan-button-label').textContent = 'Scan again';
+            $('results').focus({preventScroll:true});
+            $('results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'nearest'});
+          }
+        }, 50);
+      });
+      $('download-report').addEventListener('click', () => {
+        if (!reportDate || scanning) return;
+        const lines = [
+          'CODEGUARD — SAMPLE SECURITY REPORT', '=================================',
+          'DEMO ONLY: No file contents were read or analyzed. These findings are fictional examples, not findings in your code.',
+          '', `Generated: ${reportDate.toISOString()}`, `Selected files: ${scannedFiles.length}`, '',
+          ...scannedFiles.map(file => `- ${file.name.replace(/[\r\n\t]/g, ' ')} (${formatSize(file.size)})`), '',
+          '3 vulnerabilities found — 1 Critical, 1 High, 1 Medium', '',
+          '1. CRITICAL — SQL injection (sample)',
+          'Example risk: Untrusted input is interpolated into a database query.',
+          'Suggested fix: Use parameterized queries and validate input. Never concatenate user input into SQL.', '',
+          '2. HIGH — Hardcoded secret (sample)',
+          'Example risk: An API credential is stored in source code.',
+          'Suggested fix: Revoke and rotate the exposed credential, remove it from repository history where appropriate, and use a secret manager.', '',
+          '3. MEDIUM — Missing input validation (sample)',
+          'Example risk: Unvalidated input reaches a sensitive operation.',
+          'Suggested fix: Validate types, lengths, and allowed values at trust boundaries; encode output for its destination context.', '',
+          'PRIVACY: This report was generated locally. No file content was uploaded or inspected.',
+          'This demo cannot determine whether your project is secure. Use an actual security analysis tool and review findings before deployment.',
+          '', 'CodeGuard · MIT License · https://github.com/fareszuleta/codeguard'
+        ];
+        const url = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+        const link = document.createElement('a'); link.href = url;
+        link.download = `codeguard-sample-report-${reportDate.toISOString().slice(0,10)}.txt`;
+        document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+      document.querySelectorAll('[data-dialog]').forEach(link => link.addEventListener('click', e => {
+        e.preventDefault(); $(link.dataset.dialog).showModal();
+      }));
+      document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+      document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', e => {
+        if (e.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+      }));
+      renderFiles();
+    })();
+  </script>
+</body>
+</html>
